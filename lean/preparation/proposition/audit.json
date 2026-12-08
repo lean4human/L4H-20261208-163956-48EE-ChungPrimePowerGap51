@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both parities, prime powers and n = 6 are included.",
+      "clause": "row-domain",
+      "conclusion": "The gap inequality is required for every row where an eligible q is given.",
+      "definitions": "Natural numbers represent the integers at least 2.",
+      "dependencies": "Conjecture 5.1 on p. 10 explicitly starts with every integer n ≥ 2.",
+      "hypotheses": "The only row constraint is 2 ≤ n.",
+      "nonvacuity": "At n = 6 the choices P = 5 and q = 2 satisfy the hypotheses.",
+      "quantifiers": "Universal quantification over n.",
+      "scope_and_credit": "Chan-Liang Chung included all n ≥ 2 in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is a prime power, P = n and the gap vanishes.",
+      "clause": "maximal-prime-power",
+      "conclusion": "P is the greatest eligible power. Unique prime factorization gives its base and exponent.",
+      "definitions": "P is a prime base p to a positive integer exponent e. The universal bound ranges over prime powers at most n.",
+      "dependencies": "Section 1, p. 2. Fixed upstream MaxPrimePower and max_exists at 04381babe019ea5fedd5b1f763512b3abfc10ef7 independently compile and witness the same predicate.",
+      "hypotheses": "P itself is at most n and dominates every eligible power, including equality.",
+      "nonvacuity": "The power 2^1 is available at every n ≥ 2. A nonempty finite set of eligible powers has a maximum.",
+      "quantifiers": "For each n, all triples (P,p,e) satisfying the stated predicate are used.",
+      "scope_and_credit": "Chung uses this convention throughout the paper and credits Granville for the threshold identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is itself a q-power, equality in q^s ≤ n is allowed. The base p is excluded separately.",
+      "clause": "other-base-maximal-exponent",
+      "conclusion": "The power compared with the gap is the largest power of this particular q at most n.",
+      "definitions": "For q ≥ 2 the powers are strictly increasing. The adjacent power bounds select exactly the largest exponent, equal to Nat.log q n.",
+      "dependencies": "Conjecture 5.1, p. 10 and the definition of q^s on pp. 3–4.",
+      "hypotheses": "q is prime, q ≤ n, q ≠ p and s is positive. The two power bounds are q^s ≤ n and n < q^(s+1).",
+      "nonvacuity": "q ≤ n makes q^1 available. At n = 6 and q = 2, the bounds select s = 2.",
+      "quantifiers": "Every q and every s satisfying the constraints is covered.",
+      "scope_and_credit": "The restriction q ≠ p is in Chung’s original statement. There is no coprimality restriction on q and n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the base exclusion leaves no q. At n = 6 the target includes, for example, 1 < 4 at q = 2.",
+      "clause": "strict-gap-bound",
+      "conclusion": "The inequality is strict, so q^s = b(n) would violate the conjecture.",
+      "definitions": "Section 1 sets b(n) = n − P. With P ≤ n, natural subtraction equals the original nonnegative integer difference.",
+      "dependencies": "Section 1, p. 2 and Conjecture 5.1, p. 10.",
+      "hypotheses": "The P and q^s in the conclusion are the maxima specified above.",
+      "nonvacuity": "At n = 6, P = 5 and both q = 2 and q = 3 are covered.",
+      "quantifiers": "The inequality is the conclusion for all eligible data of the previous clauses.",
+      "scope_and_credit": "Chung gives finite evidence through 4⋅10^18. Proposition 3.2 gives a binomial gcd consequence by a construction even when the proposed strict bound is unavailable.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5be7d18965e44d6f11e4d560e291452a052905945ce8e9aff7dfad6bb054ee62",
+  "repository": "lean4human/L4H-20261208-163956-48EE-ChungPrimePowerGap51",
+  "reviewer_operation": "site-review-Ms8RcA-EgJM6ZlVdjNTq2E70FtjWqzdxKep_zgjvfJY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements and the Lean target agree with the complete conjecture. The Lean domain is precisely the integers n ≥ 2. Its maximal-power predicate picks the unique largest eligible value and its prime base and positive exponent. For each allowed q, the two adjacent bounds are equivalent to choosing its highest power at most n. Since P ≤ n, n − P is exactly the threshold b(n). The strict comparison preserves the direction and strength of the original assertion.",
+  "source_digest": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1",
+  "target_id": "proposition"
+}
