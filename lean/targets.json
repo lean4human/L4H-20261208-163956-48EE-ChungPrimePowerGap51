@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-163956-48EE-ChungPrimePowerGap51",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be an integer and let $P=p^e$ be the largest prime power at most $n$. Write $b(n)=n-P$ for the threshold of the central band. For every prime $q\\le n$ with $q\\ne p$, let $q^s$ be the largest power of $q$ at most $n$. Must $b(n)<q^s$ hold for every such $n$ and $q$?",
+          "title": "Chung’s Conjecture 5.1 on the gap to the largest prime power",
+          "value": "The conjecture compares the distance to the largest prime power at most n with the largest available power of each other prime. Chung shows that it would imply the prime-divisor description of the central coprime binomial gcd for all n > 2 with n ≠ 6."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 为整数，$P=p^e$ 为不超过 $n$ 的最大素数幂。记中心带的阈值为 $b(n)=n-P$。对每个满足 $q\\le n$ 且 $q\\ne p$ 的素数 $q$，令 $q^s$ 为以 $q$ 为底且不超过 $n$ 的最大幂。对所有这样的 $n$ 和 $q$，是否都有 $b(n)<q^s$？",
+          "title": "Chung 猜想 5.1（与最大素数幂的距离）",
+          "value": "猜想比较上标到最大素数幂的距离和每个其他素数在该上标以内的最大幂。Chung 指出，若猜想成立，则对所有 n > 2 且 n ≠ 6，互素中心带二项式系数的最大公因数的素因子恰为 p 和 n 的素因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chan-Liang Chung"
+        ],
+        "locator": "arXiv:2612.11603v1, §5, printed p. 10, Conjecture 5.1",
+        "path": "README.md",
+        "prior_credit": "Chung proposed the strict inequality and showed that b(n) ≤ √n suffices. He reported a direct computation through 10⁸ and used the prime gap bound of Oliveira e Silva, Herzog and Pardi to extend verification through 4⋅10¹⁸. The identification of the central band threshold with n−P is attributed to Granville in §1.",
+        "revision": "7f3d1638e85ae9151e0697edeeccc25879fb7851",
+        "sha256": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1"
+      },
+      "state": "preparing",
+      "target_digest": "0f7efb14068b2161c1747180d6f1672fe48d849ed6bbe8b95caa5491affb4b5d"
+    }
+  }
 }
