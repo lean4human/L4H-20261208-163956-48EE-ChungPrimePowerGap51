@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer",
+      "id": "row-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P=p^e$ be the largest prime power at most $n$",
+      "id": "maximal-prime-power",
+      "lean_fragment": "p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $q\\le n$ with $q\\ne p$, let $q^s$ be the largest power of $q$ at most $n$.",
+      "id": "other-base-maximal-exponent",
+      "lean_fragment": "∀ q s : ℕ, q.Prime → q ≤ n → q ≠ p → 0 < s →\n        q ^ s ≤ n → n < q ^ (s + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $b(n)<q^s$ hold for every such $n$ and $q$?",
+      "id": "strict-gap-bound",
+      "lean_fragment": "n - P < q ^ s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7f3d1638e85ae9151e0697edeeccc25879fb7851",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the strict inequality for every integer n at least 2, with separate maximality conditions for the two powers.",
+      "credit": "Chan-Liang Chung, On the greatest common divisor of central binomial coefficients with coprime lower and upper indices, arXiv:2612.11603v1, §5 p. 10, Conjecture 5.1, posted 7 December 2026. Section 1 p. 2 credits Granville for the threshold identity. Section 5 combines a finite computation and the prime-gap bound of Oliveira e Silva, Herzog and Pardi.",
+      "motivation": "The threshold of the central band is the gap from n to the largest prime power at most n. Conjecture 5.1 compares this gap with the largest power of every other eligible prime.",
+      "statement": "Let $n\\ge 2$ be an integer and let $P=p^e$ be the largest prime power at most $n$. Write $b(n)=n-P$ for the threshold of the central band. For every prime $q\\le n$ with $q\\ne p$, let $q^s$ be the largest power of $q$ at most $n$. Must $b(n)<q^s$ hold for every such $n$ and $q$?",
+      "title": "Chung’s Conjecture 5.1 on the gap to the largest prime power"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个至少为 2 的整数上标断言原文的严格不等式，并分别规定两个素数幂的最大性。",
+      "credit": "Chan-Liang Chung 于 2026 年 12 月 7 日公开的 arXiv:2612.11603v1 第 5 节第 10 页提出猜想 5.1。第 1 节第 2 页将阈值恒等式归功于 Granville。第 5 节用有限计算及 Oliveira e Silva、Herzog 和 Pardi 的素数间隙上界给出有限范围的验证。",
+      "motivation": "中心带阈值等于上标与不超过它的最大素数幂之差。猜想 5.1 把这个差与每个其他合格素数的不超过上标的最大幂比较。",
+      "statement": "设 $n\\ge 2$ 为整数，$P=p^e$ 为不超过 $n$ 的最大素数幂。记中心带的阈值为 $b(n)=n-P$。对每个满足 $q\\le n$ 且 $q\\ne p$ 的素数 $q$，令 $q^s$ 为以 $q$ 为底且不超过 $n$ 的最大幂。对所有这样的 $n$ 和 $q$，是否都有 $b(n)<q^s$？",
+      "title": "Chung 猜想 5.1（与最大素数幂的距离）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-163956-48EE-ChungPrimePowerGap51",
+  "review_scope": {
+    "boundary_cases": "Rows of either parity, prime powers, and n = 6 stay in scope. At n = 2 there is no prime distinct from p at most n. At a prime-power row the gap is zero.",
+    "correspondence": {
+      "conclusion": "For every such n and q the largest q-power is strictly greater than n − P.",
+      "correspondence": "The largest power P exists from finiteness with witness 2^1. Its prime base and exponent are determined by unique factorization. Strict monotonicity of powers of q ≥ 2 makes the two adjacent bounds exact. P ≤ n prevents truncation of natural subtraction.",
+      "definitions": "By §1 p. 2, P = p^e is the largest positive-exponent prime power at most n and b(n) = n − P. The inequalities q^s ≤ n < q^(s+1) select the largest power of the given prime q.",
+      "hypotheses": "n ≥ 2, p and q prime, q ≤ n, q ≠ p, and the positive-exponent powers P and q^s satisfy their respective maximality conditions.",
+      "reviewer": "site-review-Ms8RcA-EgJM6ZlVdjNTq2E70FtjWqzdxKep_zgjvfJY",
+      "scope": "The definition and strict bound cover the entire original domain. Conjectures 5.2 and 5.3 and the three clauses of the even-row problem ask for separate gcd assertions.",
+      "source_statement": "Chung, arXiv:2612.11603v1, p. 10, Conjecture 5.1. For every integer n ≥ 2 and every prime q ≤ n with q ≠ p, the largest power of q not exceeding n is greater than b(n)."
+    },
+    "dependencies": "Chung’s §1 definition and §5 Conjecture 5.1. Natural-number primality and arithmetic suffice for the target.",
+    "domains": "The integers n ≥ 2 and the primes and positive exponents are represented by natural numbers with their defining inequalities.",
+    "nonvacuity": "At n = 6 the choices P = 5, p = 5, e = 1, q = 2, s = 2 give a concrete instance. For every n ≥ 2 the largest prime power exists.",
+    "preparer": "site-publication-7f3d1638e85ae9151e0697edeeccc25879fb7851",
+    "reviewer": "site-review-Ms8RcA-EgJM6ZlVdjNTq2E70FtjWqzdxKep_zgjvfJY",
+    "source_sha256": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1",
+    "target_digest": "0f7efb14068b2161c1747180d6f1672fe48d849ed6bbe8b95caa5491affb4b5d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "locator": "arXiv:2612.11603v1, §5, printed p. 10, Conjecture 5.1",
+    "path": "README.md",
+    "prior_credit": "Chung proposed the strict inequality and showed that b(n) ≤ √n suffices. He reported a direct computation through 10⁸ and used the prime gap bound of Oliveira e Silva, Herzog and Pardi to extend verification through 4⋅10¹⁸. The identification of the central band threshold with n−P is attributed to Granville in §1.",
+    "revision": "7f3d1638e85ae9151e0697edeeccc25879fb7851",
+    "sha256": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1"
+  },
+  "source_digest": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1",
+  "sources": {
+    "README.md": {
+      "sha256": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\n\n/-- `P = p ^ e` is the largest prime power at most `n`. -/\ndef ChungPrimePowerGap.MaxPrimePower (n P p e : ℕ) : Prop :=\n  p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P\n\n/-- Chung, arXiv:2612.11603v1, §5, Conjecture 5.1, p. 10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∀ P p e : ℕ, ChungPrimePowerGap.MaxPrimePower n P p e →\n      ∀ q s : ℕ, q.Prime → q ≤ n → q ≠ p → 0 < s →\n        q ^ s ≤ n → n < q ^ (s + 1) → n - P < q ^ s\n",
+    "state": "preparing",
+    "target_digest": "0f7efb14068b2161c1747180d6f1672fe48d849ed6bbe8b95caa5491affb4b5d"
+  },
+  "target_id": "proposition"
+}

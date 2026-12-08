@@ -24,6 +24,30 @@
           "value": "猜想比较上标到最大素数幂的距离和每个其他素数在该上标以内的最大幂。Chung 指出，若猜想成立，则对所有 n > 2 且 n ≠ 6，互素中心带二项式系数的最大公因数的素因子恰为 p 和 n 的素因子。"
         }
       },
+      "review": {
+        "boundary_cases": "Rows of either parity, prime powers, and n = 6 stay in scope. At n = 2 there is no prime distinct from p at most n. At a prime-power row the gap is zero.",
+        "correspondence": {
+          "conclusion": "For every such n and q the largest q-power is strictly greater than n − P.",
+          "correspondence": "The largest power P exists from finiteness with witness 2^1. Its prime base and exponent are determined by unique factorization. Strict monotonicity of powers of q ≥ 2 makes the two adjacent bounds exact. P ≤ n prevents truncation of natural subtraction.",
+          "definitions": "By §1 p. 2, P = p^e is the largest positive-exponent prime power at most n and b(n) = n − P. The inequalities q^s ≤ n < q^(s+1) select the largest power of the given prime q.",
+          "hypotheses": "n ≥ 2, p and q prime, q ≤ n, q ≠ p, and the positive-exponent powers P and q^s satisfy their respective maximality conditions.",
+          "reviewer": "site-review-Ms8RcA-EgJM6ZlVdjNTq2E70FtjWqzdxKep_zgjvfJY",
+          "scope": "The definition and strict bound cover the entire original domain. Conjectures 5.2 and 5.3 and the three clauses of the even-row problem ask for separate gcd assertions.",
+          "source_statement": "Chung, arXiv:2612.11603v1, p. 10, Conjecture 5.1. For every integer n ≥ 2 and every prime q ≤ n with q ≠ p, the largest power of q not exceeding n is greater than b(n)."
+        },
+        "dependencies": "Chung’s §1 definition and §5 Conjecture 5.1. Natural-number primality and arithmetic suffice for the target.",
+        "domains": "The integers n ≥ 2 and the primes and positive exponents are represented by natural numbers with their defining inequalities.",
+        "evidence": {
+          "audit_sha256": "d792365141786cf3aabfdace663898a6aefd0e63f3f7f8b6a74050ff040f4e59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5be7d18965e44d6f11e4d560e291452a052905945ce8e9aff7dfad6bb054ee62"
+        },
+        "nonvacuity": "At n = 6 the choices P = 5, p = 5, e = 1, q = 2, s = 2 give a concrete instance. For every n ≥ 2 the largest prime power exists.",
+        "preparer": "site-publication-7f3d1638e85ae9151e0697edeeccc25879fb7851",
+        "reviewer": "site-review-Ms8RcA-EgJM6ZlVdjNTq2E70FtjWqzdxKep_zgjvfJY",
+        "source_sha256": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1",
+        "target_digest": "0f7efb14068b2161c1747180d6f1672fe48d849ed6bbe8b95caa5491affb4b5d"
+      },
       "source": {
         "authors": [
           "Chan-Liang Chung"
@@ -34,7 +58,7 @@
         "revision": "7f3d1638e85ae9151e0697edeeccc25879fb7851",
         "sha256": "1f63a0010173c68fd9ea80eaca3c18714154ffca3c5fdf1e7ea5dd0fd89d40b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f7efb14068b2161c1747180d6f1672fe48d849ed6bbe8b95caa5491affb4b5d"
     }
   }
